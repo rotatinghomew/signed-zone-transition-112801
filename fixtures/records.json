@@ -1,0 +1,291 @@
+[
+  {
+    "kind": "audience",
+    "origin": "venue",
+    "ref": "view-west",
+    "data": {
+      "region": "west",
+      "view": "resolver-west",
+      "required": true,
+      "upstream": "branch-a"
+    }
+  },
+  {
+    "kind": "audience",
+    "origin": "venue",
+    "ref": "view-south",
+    "data": {
+      "region": "south",
+      "view": "resolver-south",
+      "required": true,
+      "upstream": "branch-b"
+    }
+  },
+  {
+    "kind": "audience",
+    "origin": "venue",
+    "ref": "view-west-2",
+    "data": {
+      "region": "west",
+      "view": "resolver-west-backup",
+      "required": true,
+      "upstream": "branch-a"
+    }
+  },
+  {
+    "kind": "key",
+    "origin": "keystore",
+    "ref": "keep-old",
+    "data": {
+      "key": "K-49",
+      "allowed": true,
+      "since": 0,
+      "disavow_since": null
+    }
+  },
+  {
+    "kind": "key",
+    "origin": "keystore",
+    "ref": "keep-new",
+    "data": {
+      "key": "K-72",
+      "allowed": true,
+      "since": 0,
+      "disavow_since": null
+    }
+  },
+  {
+    "kind": "parent",
+    "origin": "registry",
+    "ref": "p-1",
+    "data": {
+      "region": "west",
+      "state": "published",
+      "ds": [
+        "K-49"
+      ],
+      "serial": 184,
+      "request": null
+    }
+  },
+  {
+    "kind": "parent",
+    "origin": "registry",
+    "ref": "p-2",
+    "data": {
+      "region": "south",
+      "state": "published",
+      "ds": [
+        "K-49"
+      ],
+      "serial": 184,
+      "request": null
+    }
+  },
+  {
+    "kind": "child",
+    "origin": "auth",
+    "ref": "c-1",
+    "data": {
+      "authority": "primary",
+      "rrset": "zone-sha-a",
+      "serial": 61,
+      "signatures": [
+        [
+          "K-49",
+          163,
+          500
+        ],
+        [
+          "K-72",
+          164,
+          680
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "child",
+    "origin": "auth",
+    "ref": "c-2",
+    "data": {
+      "authority": "secondary",
+      "rrset": "zone-sha-a",
+      "serial": 61,
+      "signatures": [
+        [
+          "K-49",
+          163,
+          500
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "probe",
+    "origin": "recursive",
+    "ref": "q-1",
+    "data": {
+      "view": "resolver-west",
+      "cached_ds": [
+        "K-49"
+      ],
+      "until": 460,
+      "responders": [
+        "primary",
+        "secondary"
+      ]
+    }
+  },
+  {
+    "kind": "change",
+    "origin": "desk",
+    "ref": "new-delegation",
+    "data": {
+      "op": "delegate",
+      "target": "parent",
+      "keys": [
+        "K-72"
+      ]
+    }
+  },
+  {
+    "kind": "parent",
+    "origin": "registry",
+    "ref": "p-3",
+    "data": {
+      "region": "south",
+      "state": "published",
+      "ds": [
+        "K-72"
+      ],
+      "serial": 185,
+      "request": "new-delegation"
+    }
+  },
+  {
+    "kind": "parent",
+    "origin": "registry",
+    "ref": "p-4",
+    "data": {
+      "region": "west",
+      "state": "received",
+      "ds": [
+        "K-72"
+      ],
+      "serial": 185,
+      "request": "new-delegation"
+    }
+  },
+  {
+    "kind": "probe",
+    "origin": "recursive",
+    "ref": "q-2",
+    "data": {
+      "view": "resolver-south",
+      "cached_ds": [
+        "K-72"
+      ],
+      "until": 595,
+      "responders": [
+        "primary",
+        "secondary"
+      ]
+    }
+  },
+  {
+    "kind": "probe",
+    "origin": "recursive",
+    "ref": "q-3",
+    "data": {
+      "view": "resolver-west-backup",
+      "cached_ds": [
+        "K-49"
+      ],
+      "until": 480,
+      "responders": [
+        "primary"
+      ]
+    }
+  },
+  {
+    "kind": "key",
+    "origin": "keystore",
+    "ref": "retire-old",
+    "data": {
+      "key": "K-49",
+      "allowed": false,
+      "since": 225,
+      "disavow_since": 160
+    }
+  },
+  {
+    "kind": "change",
+    "origin": "desk",
+    "ref": "recheck",
+    "data": {
+      "op": "publish",
+      "target": "secondary",
+      "keys": [
+        "K-72"
+      ]
+    }
+  },
+  {
+    "kind": "child",
+    "origin": "auth",
+    "ref": "c-3",
+    "data": {
+      "authority": "secondary",
+      "rrset": "zone-sha-b",
+      "serial": 62,
+      "signatures": [
+        [
+          "K-72",
+          239,
+          740
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "change",
+    "origin": "desk",
+    "ref": "cancel-delegation",
+    "data": {
+      "op": "cancel",
+      "target": "new-delegation",
+      "keys": []
+    }
+  },
+  {
+    "kind": "parent",
+    "origin": "registry",
+    "ref": "p-5",
+    "data": {
+      "region": "west",
+      "state": "published",
+      "ds": [
+        "K-72"
+      ],
+      "serial": 185,
+      "request": "new-delegation"
+    }
+  },
+  {
+    "kind": "probe",
+    "origin": "recursive",
+    "ref": "q-4",
+    "data": {
+      "view": "resolver-west",
+      "cached_ds": [
+        "K-72"
+      ],
+      "until": 930,
+      "responders": [
+        "primary",
+        "secondary"
+      ]
+    }
+  }
+]

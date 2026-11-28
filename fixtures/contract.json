@@ -1,0 +1,30 @@
+{
+  "origins_by_kind": {
+    "audience": [
+      "venue"
+    ],
+    "parent": [
+      "registry"
+    ],
+    "child": [
+      "auth"
+    ],
+    "probe": [
+      "recursive"
+    ],
+    "key": [
+      "keystore"
+    ],
+    "change": [
+      "desk"
+    ]
+  },
+  "fields": {
+    "audience": "业务要求覆盖的递归视野。region 表示使用区域，required 表示这一视野是否必须保证。upstream 是独立性边界。",
+    "parent": "父区回执。state 为 received 或 published，region 是已确认视野，ds 是委派摘要所引用的签名键，serial 是父区自身版次。",
+    "child": "权威节点实际发布。rrset 独立识别资源记录内容，signatures 中各项是签名键、签发时刻及失效时刻。authorities 归属同一数据区仍可不同步。",
+    "probe": "递归观测。view 是观察的递归视野，cached_ds 是观测时可命中的委派缓存内容，until 是该次缓存有效的最迟时刻。responders 是实际应答的权威节点。",
+    "key": "密钥管理记录。since 起更改 allowed 所代表的以后能否继续签名，disavow_since 表示如果有明确溯及失信，哪些既有签名也不能依赖。",
+    "change": "值班操作意图。op 为 delegate、publish 或 cancel。target 标识受理对象。ref 是后续回执可用的操作标识。"
+  }
+}
